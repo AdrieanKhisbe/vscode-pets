@@ -222,6 +222,25 @@ class BarnThemeInfo extends ThemeInfo {
     }
 }
 
+class PlanetXThemeInfo extends ThemeInfo {
+    name = 'planet-x';
+    description = 'A Planet-X alien landscape';
+
+    floor(size: PetSize): number {
+        switch (size) {
+            case PetSize.small:
+                return 9;
+            case PetSize.medium:
+                return 15;
+            case PetSize.large:
+                return 20;
+            case PetSize.nano:
+            default:
+                return 7;
+        }
+    }
+}
+
 // Map of theme name to theme info
 export const THEMES: Record<Theme, ThemeInfo> = {
     none: {
@@ -248,4 +267,5 @@ export const THEMES: Record<Theme, ThemeInfo> = {
     autumn: new AutumnThemeInfo(),
     library: new LibraryThemeInfo(),
     barn: new BarnThemeInfo(),
+    [Theme.planetX]: new PlanetXThemeInfo(),
 };
