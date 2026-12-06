@@ -79,6 +79,7 @@ export const enum Theme {
     beach = 'beach',
     winter = 'winter',
     autumn = 'autumn',
+    desert = 'desert',
 }
 
 export const enum ColorThemeKind {

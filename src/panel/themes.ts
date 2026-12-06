@@ -64,6 +64,7 @@ export class ThemeInfo implements AbstractThemeInfo {
     }
 }
 
+// Maybe should turn this into json config
 class ForestThemeInfo extends ThemeInfo {
     name = 'forest';
     description = 'A forest theme';
@@ -163,6 +164,25 @@ class AutumnThemeInfo extends ThemeInfo {
     }
 }
 
+class DesertThemeInfo extends ThemeInfo {
+    name = 'desert';
+    description = 'A desert theme';
+
+    floor(size: PetSize): number {
+        switch (size) {
+            case PetSize.small:
+                return 60;
+            case PetSize.medium:
+                return 80;
+            case PetSize.large:
+                return 120;
+            case PetSize.nano:
+            default:
+                return 45;
+        }
+    }
+}
+
 // Map of theme name to theme info
 export const THEMES: Record<Theme, ThemeInfo> = {
     none: {
@@ -187,4 +207,5 @@ export const THEMES: Record<Theme, ThemeInfo> = {
     beach: new BeachThemeInfo(),
     winter: new WinterThemeInfo(),
     autumn: new AutumnThemeInfo(),
+    desert: new DesertThemeInfo(),
 };
